@@ -1,0 +1,15 @@
+CSE281 - Digital Image Processing (Alamein International University)
+Milestone 4 Submission: Results Frozen
+Project: Concrete Surface Crack Detection and Structural Health Assessment
+
+Links:
+- GitHub Repository (tag v1.0): https://github.com/Youseef3550/concrete-crack-inspection
+- Live Public Demo (Streamlit): https://youseef3550-concrete-crack-inspection-appapp-ouq5sb.streamlit.app
+- CI Status: Passing (DIP CI Unit Tests - 17 passed)
+
+Team Members (5):
+1. Youssef Sameh   - Baselines, test evaluation, Streamlit app & deployment
+2. Mostafa Khateb  - Spatial enhancement
+3. Saher Rasmy     - Restoration & frequency domain
+4. Amin Elsayed    - Segmentation
+5. Ahmed Genedy    - Morphology, data, metrics & pipeline integration

@@ -2,7 +2,7 @@
 ## CSE281 Digital Image Processing — Course Project
 **Alamein International University | Faculty of Computer Science & Engineering**
 
-[![DIP CI Unit Tests](https://github.com/Youseef3550/concrete-crack-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/Youseef3550/concrete-crack-inspection/actions)
+[![DIP CI Unit Tests](https://github.com/elkhateeb222/concrete_crack_inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/elkhateeb222/concrete_crack_inspection/actions)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 ![Tests](https://img.shields.io/badge/tests-17%20passed-brightgreen.svg)
 ![Tag v1.0](https://img.shields.io/badge/release-v1.0-orange.svg)
@@ -10,7 +10,7 @@
 Classical image processing only (no learned model): segment cracks in photographs of concrete and
 pavement, measure them and give a PASS / MONITOR / FAIL screening decision.
 
-**Live demo:** https://youseef3550-concrete-crack-inspection-appapp-ouq5sb.streamlit.app
+**Live demo:** https://crack-inspection-cse281.streamlit.app
 
 ## Team and work packages
 | Member | Work package | Main files | Experiments run |

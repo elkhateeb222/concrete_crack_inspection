@@ -2,8 +2,8 @@
 
 <div class="authors">Youssef Sameh · Mostafa Khateb · Saher Rasmy · Amin Elsayed · Ahmed Genedy<br>
 <i>CSE281 Digital Image Processing — Faculty of Computer Science &amp; Engineering, Alamein International University</i><br>
-Repository (tag <code>v1.0</code>): https://github.com/Youseef3550/concrete-crack-inspection ·
-Demo: https://youseef3550-concrete-crack-inspection-appapp-ouq5sb.streamlit.app</div>
+Repository (tag <code>v1.0</code>): https://github.com/elkhateeb222/concrete_crack_inspection ·
+Demo: https://crack-inspection-cse281.streamlit.app</div>
 
 <div class="abstract"><b>Abstract</b> — We segment surface cracks in photographs of concrete and pavement and turn the mask into a
 PASS / MONITOR / FAIL screening decision, using only classical image processing (no learned model). On the

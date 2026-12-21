@@ -91,7 +91,8 @@ h1, h2, h3, h4, p, span, label, div { font-family: -apple-system, "Segoe UI", In
 .bar > div { height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); }
 .row { display:grid; grid-template-columns: 190px 1fr 70px; gap: 12px; align-items:center;
        color: var(--text); font-size: 0.85rem; margin: 9px 0; }
-.row .ms { color: var(--muted); text-align:right; font-family: ui-monospace, Menlo, monospace; }
+.row .ms { color: var(--muted); text-align:right;
+           font-family: ui-monospace, Menlo, monospace; }
 .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
          padding: 6px 18px; }
 .fact { display:flex; justify-content:space-between; padding: 10px 0;
@@ -120,7 +121,13 @@ st.sidebar.markdown('<div class="side-title">Input image</div>', unsafe_allow_ht
 
 images_dir = os.path.join(BASE_DIR, "data", "raw", "images")
 masks_dir = os.path.join(BASE_DIR, "data", "raw", "masks")
-available_images = sorted(glob.glob(os.path.join(images_dir, "*.*")))
+available_images = sorted(glob.glob(os.path.join(images_dir, "*.jpg")))
+if not available_images:
+    # Deployed app (Streamlit Cloud): the dataset is not in git, so use the
+    # six committed CrackForest samples in app/samples instead.
+    images_dir = os.path.join(BASE_DIR, "app", "samples", "images")
+    masks_dir = os.path.join(BASE_DIR, "app", "samples", "masks")
+    available_images = sorted(glob.glob(os.path.join(images_dir, "*.jpg")))
 
 sample_choice = st.sidebar.radio("Image source", ["Dataset Sample", "Upload Custom Image"],
                                  horizontal=True, label_visibility="collapsed")
@@ -229,7 +236,7 @@ if health:
                     f'border:1px solid {vcol}66">{verdict}</div>')
 else:
     verdict_html = '<div class="val" style="font-size:1.1rem">N/A</div>' \
-                   '<div class="hint">baselines give no decision</div>'
+                   '<div class="hint">only Pipeline C decides</div>'
 iou_val = f"{calc_iou:.3f}" if calc_iou is not None else "—"
 iou_hint = f"Dice {calc_dice:.3f}" if calc_dice is not None else "no ground-truth mask"
 st.markdown(
@@ -237,7 +244,8 @@ st.markdown(
     <div class="kpi"><div class="lbl">Structural verdict</div>{verdict_html}</div>
     <div class="kpi"><div class="lbl">IoU vs ground truth</div><div class="val">{iou_val}</div>
       <div class="hint">{iou_hint}</div></div>
-    <div class="kpi"><div class="lbl">Crack area</div><div class="val">{pred_area_pct:.2f} %</div>
+    <div class="kpi"><div class="lbl">Crack area</div>
+      <div class="val">{pred_area_pct:.2f} %</div>
       <div class="hint">of the image</div></div>
     <div class="kpi"><div class="lbl">Processing time</div>
       <div class="val">{exec_time_ms:.0f} ms</div><div class="hint">whole pipeline</div></div>
@@ -340,7 +348,8 @@ with tab2:
             unsafe_allow_html=True,
         )
     else:
-        st.info("No ground-truth mask for an uploaded photo: the error map needs a reference.")
+        st.info("No ground-truth mask for an uploaded photo: "
+                "the error map needs a reference.")
 
 with tab3:
     tc1, tc2 = st.columns([1.2, 1], gap="large")
@@ -373,4 +382,4 @@ with tab3:
             st.caption("Rule: PASS < 0.20 % area · MONITOR 0.20–1.20 % and longest "
                        "component < 200 px · otherwise FAIL.")
         else:
-            st.info("Baselines produce a mask only; the decision belongs to Pipeline C.")
+            st.info("This method gives a mask only; the decision belongs to Pipeline C.")
